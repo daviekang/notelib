@@ -1,0 +1,1 @@
+export type IInputType = "text" | "number" | "tel" | "password" | "email";

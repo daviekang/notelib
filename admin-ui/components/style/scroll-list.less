@@ -1,0 +1,241 @@
+@import "./table.less";
+
+// 根容器：占满父级高度，纵向排布
+.ni-scrolllist {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+// 被 NIPageList 包裹时撑满剩余空间，height:100% 在 flex 容器里会算错
+.ni-pagelist>.ni-scrolllist {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
+// 有数据时的外壳：数据区 + 分页区
+.ni-scrolllist__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+// 数据区：唯一滚动容器
+.ni-scrolllist__data {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+
+    table {
+        width: 100%;
+    }
+}
+
+// 分页区：不参与滚动
+.ni-scrolllist__page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-top: 22px;
+}
+
+.ni-scrolllist__page-lpanel {
+    color: #333;
+    font-size: 14px;
+}
+
+.ni-scrolllist__page-rpanel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+// 每页条数
+.ni-scrolllist__page-size {
+    display: flex;
+    align-items: center;
+
+    select {
+        height: 32px;
+        margin: 0 5px;
+        padding: 0 8px;
+        font-size: 14px;
+        border: 1px solid #e5e5e5;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+}
+
+// 翻页按钮组
+.ni-scrolllist__page-list {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #333;
+}
+
+.ni-scrolllist__page-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 32px;
+    height: 32px;
+    color: #fff;
+    background-color: #1472ff;
+    border: 1px solid #1472ff;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+// 上一页符号
+.ni-scrolllist__page-prev::before {
+    content: "<";
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+// 下一页符号
+.ni-scrolllist__page-next::before {
+    content: ">";
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+// 首尾页禁用态
+.ni-scrolllist__page-item--disabled {
+    cursor: not-allowed;
+    background-color: #f5f5f5;
+    border-color: #dbdbdb;
+}
+
+.ni-scrolllist__page-prev.ni-scrolllist__page-item--disabled::before,
+.ni-scrolllist__page-next.ni-scrolllist__page-item--disabled::before {
+    color: #dbdbdb;
+}
+
+// 跳至输入框：不受按钮样式影响
+.ni-scrolllist__page-jump {
+    color: #333;
+    background-color: transparent;
+    border: none;
+    cursor: default;
+
+    input[type="text"] {
+        width: 48px;
+        height: 32px;
+        margin: 0 4px;
+        padding: 0 12px;
+        font-size: 14px;
+        text-align: center;
+        border: 1px solid #e5e5e5;
+        border-radius: 4px;
+        outline: none;
+
+        &:focus {
+            border-color: #1472ff;
+        }
+    }
+}
+
+// 空态
+.ni-scrolllist__empty {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    min-height: 259px;
+
+    .empty_content {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    img {
+        width: 88px;
+        height: auto;
+    }
+
+    .text {
+        margin: 8px 0 0;
+        font-size: 14px;
+        font-weight: 400;
+        color: #999;
+    }
+}
+
+// 表头/首列冻结：仅在本组件内生效
+.ni-scrolllist__data {
+    table thead tr>th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    table thead tr>th:not(:first-child) {
+        text-align: left;
+    }
+
+    table thead tr>th:first-child,
+    table tbody tr>td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+    }
+
+    table thead tr>th:first-child {
+        z-index: 3;
+    }
+
+    table tbody tr>td:first-child {
+        background-color: #fff;
+    }
+}
+
+// 单元格内容多行截断
+.ni-scrolllist__data .cell {
+    max-height: calc(22px * 2);
+    line-height: 22px;
+    overflow: hidden;
+    white-space: normal;
+    word-break: break-all;
+    text-overflow: ellipsis;
+}
+
+// 操作列：编辑 / 删除 等文字按钮
+.ni-scrolllist__data .operate-wrap {
+    display: flex;
+    align-items: center;
+
+    >.item {
+        position: relative;
+        margin-right: 12px;
+        color: #1472ff;
+        cursor: pointer;
+    }
+
+    >.item.del {
+        color: #ff2929;
+    }
+
+    // 项之间的分隔竖线
+    >.item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -6px;
+        width: 1px;
+        height: 12px;
+        background-color: #eee;
+        border-radius: 2px;
+        transform: translateY(-50%);
+    }
+}

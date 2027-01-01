@@ -1,0 +1,30 @@
+table {
+    // 宽度=colgroup 各列合计：容器宽时等比摊宽，容器窄时出横向滚动条而非压缩列
+    width: 100%;
+    min-width: max-content;
+    table-layout: fixed;
+}
+
+tbody tr {
+    transition: background-color .25s ease;
+    background-color: #fff;
+}
+
+tbody tr:hover>td {
+    background-color: #f0faff !important;
+}
+
+th,
+td {
+    line-height: 1.6429rem;
+    font-size: .91rem;
+    padding: .71rem .35rem;
+    border-bottom: 0.5px solid #EBEEF7;
+}
+
+th {
+    font-weight: bold;
+    color: #5d6063;
+    background-color: #f6f8fb;
+    border-right: 1px solid #fff;
+}

@@ -1,0 +1,1 @@
+export type IValidateValue = string | number | null | undefined;

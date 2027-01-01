@@ -1,0 +1,4 @@
+node_modules/
+admin-ui/dist/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

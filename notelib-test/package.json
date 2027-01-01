@@ -1,0 +1,12 @@
+{
+  "name": "notelib-test",
+  "version": "1.0.0",
+  "description": "",
+  "dependencies": {
+    "admin-ui": "workspace:*"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

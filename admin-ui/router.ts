@@ -1,0 +1,1 @@
+export { addRouteInstall } from "./router/index"

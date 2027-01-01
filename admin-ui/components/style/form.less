@@ -1,0 +1,145 @@
+@import "./config.less";
+
+.ni-switch {
+    cursor: pointer;
+}
+
+.ni-switch__core {
+    display: block;
+    position: relative;
+    width: 32px;
+    height: 16px;
+    background-color: #b2b2b2;
+    border: 1px solid #b2b2b2;
+    border-radius: 10px;
+    transition: background-color .3s, border-color .3s;
+}
+
+.ni-switch__button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(0, -50%);
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: all .3s;
+}
+
+.ni-switch.is-active .ni-switch__core {
+    background-color: @primary;
+    border-color: @primary;
+}
+
+.ni-switch.is-active .ni-switch__button {
+    left: 100%;
+    transform: translate(-100%, -50%);
+}
+
+.ni-form-item {
+    display: flex;
+    align-items: flex-start;
+
+    &__error {
+        color: @error;
+        font-size: 12px;
+        line-height: 1.4;
+        margin-top: 4px;
+    }
+
+    &__required {
+        color: @error;
+    }
+
+    &__label {
+        line-height: 32px;
+        margin-right: 8px;
+        text-align: right;
+    }
+
+    &__content {
+        flex: 1;
+    }
+}
+
+.ni-input::placeholder {
+    color: #b8b8b8;
+}
+
+.ni-form-item.is-readonly {
+    pointer-events: none;
+}
+
+.ni-form-item.is-readonly .ni-input {
+    background-color: #f7f8fa;
+    color: #606266;
+    caret-color: transparent;
+}
+
+.ni-form-item.is-readonly .ni-select__options {
+    background-color: #f7f8fa;
+    color: #606266;
+}
+
+.ni-input {
+    width: 100%;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 8px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    background-color: transparent;
+    font-size: 14px;
+}
+
+.ni-radio__input,
+.ni-checkbox__input {
+    margin-right: 8px;
+}
+
+
+
+.ni-radio__options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 32px;
+}
+
+.ni-radio__options>label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.ni-radio__options>label:not(:last-child) {
+    margin-right: 27px;
+}
+
+.ni-select__options {
+    width: 100%;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 8px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    background-color: transparent;
+    font-size: 14px;
+}
+
+.ni-textarea {
+    height: 91px;
+    line-height: 23px;
+    padding: 7px 9px;
+    resize: vertical;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    background-color: transparent;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.ni-textarea::placeholder {
+    color: #b8b8b8;
+}

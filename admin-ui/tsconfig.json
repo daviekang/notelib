@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "target": "es2016", // 写代码的规范
+        "module": "ESNext", // 把.ts文件里的模块化翻译成什么样子
+        "strict": true, // 严格模式
+        "skipLibCheck": true, // 不检查node_modules里的.d.ts
+        "jsx": "preserve", // ts文件中 遇到 jsx语法 不要转
+        "jsxImportSource": "vue", // 从 vue 找 JSX 生成函数
+        "forceConsistentCasingInFileNames": true, // Windows下文件名大小写敏感提示
+        "esModuleInterop": true, // CommonJS/ESM 混用兼容
+        // TS只认识.ts .tsx .js .json
+        // .less文件本身没有类型信息
+        // D:\study\notelib\admin-ui\node_modules\vite\client.d.ts
+        "types": [
+            "vite/client"
+        ],
+        "moduleResolution": "bundler"
+    },
+    "include": [
+        "vite.config.ts",
+        "components/**/*.ts",
+        "components/**/*.tsx",
+        "router/**/*.ts",
+        "utils/**/*.ts",
+        "types/**/*.ts",
+        "components.ts",
+        "http.ts",
+        "utils.ts",
+        "router.ts"
+    ]
+}
